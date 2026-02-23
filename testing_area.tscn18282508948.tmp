@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://ddli50h13mjhq"]
+
+[ext_resource type="PackedScene" uid="uid://6mdw6yl8ab5c" path="res://field_scene.tscn" id="1_tyg3f"]
+[ext_resource type="PackedScene" uid="uid://c147pjaaotw5j" path="res://link.tscn" id="2_ue743"]
+
+[node name="testing_area" type="Node2D"]
+
+[node name="Field Scene" parent="." instance=ExtResource("1_tyg3f")]
+
+[node name="Link" parent="Field Scene" instance=ExtResource("2_ue743")]
+position = Vector2(192, 86)

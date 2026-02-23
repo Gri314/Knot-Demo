@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://c147pjaaotw5j"]
+
+[ext_resource type="Script" uid="uid://covh54tthead1" path="res://link.gd" id="1_hwd60"]
+[ext_resource type="Texture2D" uid="uid://ys7kgjowu38b" path="res://node_blank.png" id="2_jnxyl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hwd60"]
+
+[node name="Link" type="Node2D"]
+script = ExtResource("1_hwd60")
+visual_scale = 1.0
+
+[node name="debug_sprite" type="Sprite2D" parent="."]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_jnxyl")
+
+[node name="collision_area" type="Area2D" parent="."]
+
+[node name="collision_area_shape2D" type="CollisionShape2D" parent="collision_area"]
+scale = Vector2(0.635, 0.635)
+shape = SubResource("CircleShape2D_hwd60")
