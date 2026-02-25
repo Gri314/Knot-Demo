@@ -3,7 +3,6 @@ class_name Field
 
 ## functions necessary for lin alg (since godot cannot be bothered, apparently)
 func dot_product(arr1: Array, arr2: Array) -> float:
-	
 	if arr1.size() != arr2.size():
 		print("Error: dot_product finds these arrays to be different sizes.")
 		return INF
@@ -16,14 +15,19 @@ func scalar_multiply(scalar: float, arr: Array) -> Array:
 		arr[i] = arr[i] * scalar
 	return arr
 func element_wise_addition(arr1: Array, arr2: Array) -> Array:
+	
 	if arr1.size() != arr2.size():
 		print("Error: element_wise_addition believes these arrays to be of different sizes.")
 		return []
 	for i in range(0, arr1.size()):
 		arr1[i] = arr1[i] + arr2[i]
 	return arr1
+func element_wise_multiplication(arr1: Array, arr2: Array) -> Array:
+	for i in range(0, len(arr1)):
+		arr1[i] = arr1[i] * arr2[i]
+	return arr1
 func ones(n: int) -> Array:
-	var outbox = Array([0])
+	var outbox = Array([1.0])
 	outbox.resize(n)
 	outbox.fill(1.0)
 	return outbox
@@ -69,6 +73,7 @@ func gather_link_strengths() -> void:
 func get_displacement(current_position: Vector2) -> Vector2:
 	var xvalue = scalar_multiply(current_position.x, ones(len(xlist)))
 	xvalue = element_wise_addition(xvalue, xlist)
+	xvalue = element_wise_multiplication(xvalue, xvalue)
 	xvalue = dot_product(klist, xvalue)
 	var yvalue = scalar_multiply(current_position.y, ones(len(ylist)))
 	yvalue = element_wise_addition(yvalue, ylist)
