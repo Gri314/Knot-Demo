@@ -18,3 +18,7 @@ texture = ExtResource("2_jnxyl")
 [node name="collision_area_shape2D" type="CollisionShape2D" parent="collision_area"]
 scale = Vector2(0.635, 0.635)
 shape = SubResource("CircleShape2D_hwd60")
+
+[node name="pos_output" type="RichTextLabel" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0

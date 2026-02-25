@@ -25,15 +25,13 @@ func element_wise_addition(arr1: Array, arr2: Array) -> Array:
 func ones(n: int) -> Array:
 	var outbox = Array([0])
 	outbox.resize(n)
-	outbox.fill(0.0)
+	outbox.fill(1.0)
 	return outbox
 # Necessary Class Functions
 
 ## class-specific variables
 var xlist = []
-var xlist2 = []
 var ylist = []
-var ylist2 = []
 var klist = []
 
 ## are all the links accounted for?
@@ -67,9 +65,22 @@ func gather_link_strengths() -> void:
 
 # Live Field Runtime
 ## Do THE equation ... how do I know where I will go, if I know where I am?
+## could be faster, but I am really trying to make it readable.
 func get_displacement(current_position: Vector2) -> Vector2:
-	return Vector2(1, 2)
-
+	var xvalue = scalar_multiply(current_position.x, ones(len(xlist)))
+	xvalue = element_wise_addition(xvalue, xlist)
+	xvalue = dot_product(klist, xvalue)
+	var yvalue = scalar_multiply(current_position.y, ones(len(ylist)))
+	yvalue = element_wise_addition(yvalue, ylist)
+	yvalue = dot_product(klist, yvalue)
+	return Vector2(xvalue, yvalue)
+	
+## make a new frame and display it for all nodes
+func create_new_frame(dt: float) -> void:
+	for obj in self.get_children():
+		obj.update_position( obj.position + get_displacement(obj.position) * dt)
+	self.gather_link_locations()
+	
 func _ready():
 	update_list_size()
 	gather_link_locations()

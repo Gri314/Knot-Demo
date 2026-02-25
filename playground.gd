@@ -1,5 +1,4 @@
-extends Node2D
+extends Field
 
 func _ready():
-	print(self.get_children())
-	print(len(self.get_children()))
+	print(randf())
