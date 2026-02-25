@@ -1,6 +1,7 @@
 # Notes on the project
 
 Hours spent on the project: 6 hours
+
 How long I thought this would take: 2 hours
 
 First, I am implementing the knot-node rules. 
